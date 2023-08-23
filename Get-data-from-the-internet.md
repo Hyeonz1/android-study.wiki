@@ -165,3 +165,30 @@ private fun getMarsPhotos() {
 ```
 
 #### Exception Handling
+- exceptions
+  - runtime중에 발생할 수 있는 에러로 발생하면 앱이 바로 꺼진다.
+
+- 예외의 해결
+  - try - catch 문을 이용하여 대응한다.
+```kotlin
+try {
+    // some code that can cause an exception.
+}
+catch (e: SomeException) {
+    // handle the exception to avoid abrupt termination.
+}
+```
+```kotlin
+// 위의 네트워크 연결과 같은 경우 다음과 같이 대응한다.
+
+viewModelScope.launch {
+  try {
+    val listResult = MarsApi.retrofitService.getPhotos()
+    marsUiState = listResult
+  } catch (e: IOException) {
+  
+  }
+}
+```
+
+#### Add State UI
