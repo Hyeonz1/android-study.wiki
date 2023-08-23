@@ -234,3 +234,17 @@ catch (e: IOException) {
    marsUiState = MarsUiState.Error
 }
 ```
+
+5. 통신 상태에 따른 화면 조정
+```kotlin
+fun HomeScreen(
+  marsUiState: MarsUiState,
+  modifier: Modifier = Modifier
+) {
+  when (marsUiState) {
+    is MarsUiState.Success -> ResultScreen(
+      marsUiState.photos, modifier = modifier.fillMaxWidth()
+    )
+  }
+}
+```
