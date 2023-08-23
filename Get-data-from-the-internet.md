@@ -134,3 +134,22 @@ object MarsApi {
  
 - 필요성
   - coroutine을 시작하고, 백그라운드에서 통신 요청을 보내기 위함.
+
+- 활용하기
+1. APIService 인터페이스의 통신 함수들을 suspend 함수로 정의한다.
+  - suspend 키워드를 통해 비동기 함수를 만들 수 있다. 
+2. ViewModel에 다음과 같은 형태로 작성한다.
+```kotlin
+private fun getMarsPhotos() {
+  viewModelScope.launch {
+    val listResult = MarsApi.retrofitService.getPhotos()
+    marsUiState = listResult // 서버에서 받아온 결과를 UiState에 저장한다.
+  }
+}
+```
+
+## 🍒 Add Internet permission and Exception Handling
+
+#### Android Permissions
+
+
