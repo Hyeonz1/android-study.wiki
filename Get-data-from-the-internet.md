@@ -152,4 +152,8 @@ private fun getMarsPhotos() {
 
 #### Android Permissions
 
+- 권한의 필요성
+  - 안드로이드 사용자의 privacy를 지키기 위함.
 
+- 권한의 작동
+  - 
