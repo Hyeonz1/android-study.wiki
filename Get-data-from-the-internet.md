@@ -156,4 +156,12 @@ private fun getMarsPhotos() {
   - 안드로이드 사용자의 privacy를 지키기 위함.
 
 - 권한의 작동
-  - 
+  - [Workflow for using permissions](https://developer.android.com/guide/topics/permissions/overview#workflow)
+
+- 인터넷 권한 사용하기
+  - Manifest 파일에 다음과 같이 선언
+```xml
+<uses-permission android:name="android.permission.INTERNET" />
+```
+
+#### Exception Handling
