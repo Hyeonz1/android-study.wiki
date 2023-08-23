@@ -242,9 +242,67 @@ fun HomeScreen(
   modifier: Modifier = Modifier
 ) {
   when (marsUiState) {
+    is MarsUiState.Loading -> LoadingScreen(modifier = modifier.fillMaxSize())
     is MarsUiState.Success -> ResultScreen(
       marsUiState.photos, modifier = modifier.fillMaxWidth()
     )
+    is MarsUiState.Error -> ErrorScreen( modifier = modifier.fillMaxSize() )
   }
 }
+```
+
+## 🍒 Parse the JSON response with kotlinx.serialization
+
+#### JSON
+- Json 이란?
+  - 서버 응답 데이터 형식 중 하나
+
+- deserialization
+  - JSON으로 표현된 데이터를 Kotlin object로 변경하는 작업
+
+- serialization
+  - 앱 데이터를 네트워크를 통해 전송할 수 있는 형태로 변환하는 것
+
+- kotlinx.serialization 라이브러리 사용하기
+1. 플러그인 추가
+```kotlin
+id("org.jetbrains.kotlin.plugin.serialization") version "1.8.10"
+```
+
+2. dependency 설정
+```kotlin
+// Kotlin serialization 
+implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1")
+```
+
+#### Implement the Mars Photo data class
+
+```kotlin
+@Serializable
+data class MarsPhoto(
+  val id: String, val img_src: String
+)
+```
+- 데이터 클래스를 만드는 이유?
+  - 파싱된 JSON data를 저장해두어야, Kotlin object로의 convert가 가능하다.
+
+- 데이터 클래스의 생성
+  - 서버에서 받아오는 데이터의 형식에 맞춘다.
+     - JSON을 파싱 후, key값에 맞춰 data object를 채운다.
+
+```kotlin
+@SerialName(value = "img_src")
+val imgSrc: String
+```
+- @SerialName 의 이용
+  - Kotlin object의 property명과 JSON 응답의 key값이 맞지 않을 때 이용함.
+
+#### Update MarsApiService and MarsViewModel
+
+1. Retrofit Builder 수정 - kotlinx.serialization을 사용할 수 있도록.
+```kotlin
+private val retrofit = Retrofit.Builder()
+        .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
+        .baseUrl(BASE_URL)
+        .build()
 ```
