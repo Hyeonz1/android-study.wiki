@@ -192,3 +192,45 @@ viewModelScope.launch {
 ```
 
 #### Add State UI
+
+- 네트워크 상태 대응
+
+1. ViewModel에 sealed interface 추가
+```kotlin
+sealed interface MarsUiState {
+  data class Success(val photos: String): MarsUiState
+  object Error : MarsUiState
+  object Loading : MarsUiState
+}
+```
+- sealed interface: 가능한 값을 제한하여 state 관리에 도움
+- loading, success, error의 세 가지 state로 응답 제한
+  - 상태 설명
+    - Loading: 앱이 데이터를 기다리는 상태
+    - Success: 앱이 성공적으로 서버에서 데이터를 받아온 상태
+    - Error: 네트워크 연결 에러 상태
+  - 상태 대응
+    - success의 경우 서버에서 받아온 데이터를 저장하기 위해 생성자 매개변수가 필요
+    - loading, error의 경우 웹의 응답을 저장하기 위해 object를 사용
+
+2. ViewModel에서 UiState 정의 수정
+```kotlin
+var marsUiState: MarsUiState by mutableStateOf(MarsUiState.Loading)
+  private set
+```
+- 디폴트 값을 UiState.Loading으로 변경
+- UiState에 입력 방지 위해 private 설정
+
+3. ViewModel에서 네트워크 호출부 수정
+```kotlin
+val listResult = MarsApi.retrofitService.getPhotos()
+marsUiState = MarsUiState.Success(listResult)
+```
+- 서버에서 성공적으로 받아온 데이터값을 이용해 marsUiState 재할당
+
+4. catch문에서 네트워크 통신 실패 예외 핸들링
+```kotlin
+catch (e: IOException) {
+   marsUiState = MarsUiState.Error
+}
+```
