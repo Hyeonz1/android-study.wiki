@@ -80,3 +80,5 @@ val listResult = marsPhotosRepository.getMarsPhotos()
 - 데이터를 네트워크 응답을 통해서 받아오는 것이 아니라, Repository를 통해서 받아오는 것으로 변경되었다.
   - 데이터를 가져오는 코드와 ViewModel의 결합도 낮춤
   - ViewModel과 Repository의 변경이 쉬워짐(서로 영향 적어짐)
+
+## 🎀 Dependency injection
