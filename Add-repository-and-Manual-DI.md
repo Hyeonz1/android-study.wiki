@@ -82,3 +82,7 @@ val listResult = marsPhotosRepository.getMarsPhotos()
   - ViewModel과 Repository의 변경이 쉬워짐(서로 영향 적어짐)
 
 ## 🎀 Dependency injection
+- 다른 클래스의 객체가 필요한 경우가 있다.
+- 그 `다른 클래스`를 dependency라고 한다.
+
+#### 
