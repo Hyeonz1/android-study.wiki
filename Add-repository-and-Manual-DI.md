@@ -87,3 +87,4 @@ fun getMarsPhotos() {
         }
     }
 ```
+- listResult를 레포지토리의 함수를 이용해 초기화
