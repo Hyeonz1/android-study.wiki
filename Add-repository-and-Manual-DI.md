@@ -71,20 +71,12 @@ class NetworkMarsPhotosRepository(): MarsPhotosRepository {
 
 4. ViewModel 수정
 ```kotlin
-fun getMarsPhotos() {
-        viewModelScope.launch {
-            marsUiState = MarsUiState.Loading
-            marsUiState = try {
-                val listResult = marsPhotosRepository.getMarsPhotos()
-                MarsUiState.Success(
-                    "Success: ${listResult.size} Mars photos retrieved"
-                )
-            } catch (e: IOException) {
-                MarsUiState.Error
-            } catch (e: HttpException) {
-                MarsUiState.Error
-            }
-        }
-    }
+val marsPhotosRepository = NetworkMarsPhotosRepository()
+val listResult = marsPhotosRepository.getMarsPhotos()
 ```
 - listResult를 레포지토리의 함수를 이용해 초기화
+
+#### 레포지토리 패턴을 통해서 어떤 점이 변화하였나?
+- 데이터를 네트워크 응답을 통해서 받아오는 것이 아니라, Repository를 통해서 받아오는 것으로 변경되었다.
+  - 데이터를 가져오는 코드와 ViewModel의 결합도 낮춤
+  - ViewModel과 Repository의 변경이 쉬워짐(서로 영향 적어짐)
