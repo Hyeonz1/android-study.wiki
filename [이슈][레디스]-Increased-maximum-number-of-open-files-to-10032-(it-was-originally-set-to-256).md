@@ -1,7 +1,7 @@
-- 오류명
+### 오류명
   - Increased maximum number of open files to 10032 (it was originally set to 256)
 
-- 해결
+### 해결
   - 아래 순서로 터미널에 명령 입력
     - redis-cli
     - shutdown
