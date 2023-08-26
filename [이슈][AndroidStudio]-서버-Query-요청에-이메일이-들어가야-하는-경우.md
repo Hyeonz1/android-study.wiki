@@ -18,5 +18,6 @@
 
 
 ### 검색 키워드
+- **특수문자 url 인코딩**
 - query url 특수문자
 - retrofit query url 특수문자
