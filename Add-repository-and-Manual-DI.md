@@ -18,12 +18,16 @@
 - 역할
   - business logic 구현
   - sourcing and saving data
-  - Unidirectional Data Flow를 이용해서 data 노출
+  - Unidirectional Data Flow를 이용해서 UI Layer에 data 노출
 
 - 다양한 데이터 소스들
   - network DB
   - local DB
   - file
+
+- 데이터 소스가 여러 개인 경우의 Flow
+  - 앱이 실행되면 먼저 첫번째 소스인 기기의 로컬데이터베이스에서 데이터 검색
+  - 앱이 실행되는 동안 네트워크를 요청하여 최신 데이터를 가져옴
 
 - 장점
   - seperation of concerns
