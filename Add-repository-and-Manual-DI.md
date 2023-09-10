@@ -166,3 +166,43 @@ fun main() {
     - Application Container를 구현하는 것으로 ViewModel에 레포지토리를 넘길 수 있다.
     - Application Container는 ViewModel에 저장소를 제공하는 역할을 한다.
     - 컨테이너는 앱에 필요한 dependency가 포함된 객체, 종속항목은 전체 애플리케이션에 걸쳐 사용된다.
+
+#### 애플리케이션 컨테이너 만들기
+1. 데이터 패키지에 코틀린 인터페이스 생성
+2. 추상 속성 추가
+3. 인터페이스 구현
+4. MarsAPI를 옮겨옴
+```kotlin
+/* AppContainer.kt */
+
+interface AppContainer {
+    val marsPhotosRepository: MarsPhotosRepository
+}
+
+class DefaultAppContainer : AppContainer {
+    private val BASE_URL = "/*Base Url 입력*/"
+    
+    private val retrofit: Retrofit = Retrofit.Builder()
+        .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
+        .baseUrl(BASE_URL)
+        .build()
+
+    private val retrofitService: MarsApiService by lazy {
+        retrofit.create(MarsApiService::class.java)
+    }
+
+    override val marsPhotosRepository: MarsPhotosRepository by lazy {
+        NetworkMarsPhotosRepository(retrofitService)
+    }
+}
+```
+```kotlin
+
+/* NetworkMarsPhotosRepository.kt */
+
+class NetworkMarsPhotosRepository (
+    private val marsApiService: MarsApiService
+) : MarsPhotosRepository {
+    override suspend fun getMarsPhotos(): List<MarsPhoto> = marsApiService.getPhotos()
+}
+```
