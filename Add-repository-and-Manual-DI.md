@@ -29,18 +29,19 @@
   - 앱이 실행되면 먼저 첫번째 소스인 기기의 로컬데이터베이스에서 데이터 검색
   - 앱이 실행되는 동안 네트워크를 요청하여 최신 데이터를 가져옴
 
-- 장점
+- 특징
   - seperation of concerns
-    - 데이터 코드만 변경한 경우 UI는 변경되지 않는다는 것을 보장
-    - 마찬가지로, UI 코드가 변경된 경우, 데이터 코드는 변경되지 않는다는 것을 보장.
+    - 장점
+      - 데이터 코드만 변경한 경우 UI는 변경되지 않는다는 것을 보장
+      - 마찬가지로, UI 코드가 변경된 경우, 데이터 코드는 변경되지 않는다는 것을 보장.
+    - UI Layer의 Concern
+      - 제공된 데이터 표시
+    - Data Layer의 Concern
+      - 하나 이상의 저장소로 구성, 저장소는 0개 이상의 데이터 소스 포함.
+      - 데이터 소스는 클래스에 캡슐화되고, Repository가 데이터 소스를 관리.
   - encapsulates
     - 내부 작동을 숨김
     - 인터페이스를 통해 상호작용
-
-- 레포지토리에는 데이터 소스가 담겨있다.
-- 한 레포지토리에 한 데이터 소스만
-  - network DB가 데이터 소스인 레포지토리는 API에 네트워크 요청을 보내면 모든 작업이 끝난다.
-- 데이터 소스가 많아지거나, 한 데이터 소스의 코드가 복잡해지면, 데이터 소스의 책임은 data source class로 분산되고, 레포지토리의 역할은 모든 데이터 소스를 관리하는 것이 된다. 
 
 #### What is a repository?
 
@@ -67,8 +68,15 @@ interface MarsPhotosRepository {
 3. 추상 메서드를 구현하는 클래스 추가
 ```kotlin
 class NetworkMarsPhotosRepository(): MarsPhotosRepository {
+
+/**
+/* MarsPhoto의 리스트를 가져오는 네트워크 요청.
+/*
+/* @ return MarsPhoto의 리스트를 반환함.
+ */
+
   override suspend fun getMarsPhotos(): List<MarsPhoto> {
-    return MarsApi.retrofitService.getPhotos()
+    return MarsApi.retrofitService.getPhotos() 
   }
 }
 ```
@@ -77,13 +85,14 @@ class NetworkMarsPhotosRepository(): MarsPhotosRepository {
 ```kotlin
 val marsPhotosRepository = NetworkMarsPhotosRepository()
 val listResult = marsPhotosRepository.getMarsPhotos()
+/*val listResult = MarsApi.retrofitService.getPhotos()*/
 ```
 - listResult를 레포지토리의 함수를 이용해 초기화
 
 #### 레포지토리 패턴을 통해서 어떤 점이 변화하였나?
 - 데이터를 네트워크 응답을 통해서 받아오는 것이 아니라, Repository를 통해서 받아오는 것으로 변경되었다.
   - 데이터를 가져오는 코드와 ViewModel의 결합도 낮춤
-  - ViewModel과 Repository의 변경이 쉬워짐(서로 영향 적어짐)
+  - getMarsPhotos()라는 함수가 있는 한 ViewModel과 Repository의 변경이 쉬워짐(서로 영향 적어짐)
 
 ## 🎀 Dependency injection
 - 다른 클래스의 객체가 필요한 경우가 있다.
