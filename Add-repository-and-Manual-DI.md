@@ -228,3 +228,24 @@ class MarsPhotosApplication : Application() {
 ...
 </application>
 ```
+## 🎀 ViewModel에 저장소 추가
+
+1. ViewModel의 생성자 매개변수로 레포지토리 받기
+```kotlin
+/* MarsViewModel.kt */
+
+class MarsViewModel(private val marsPhotosRepository: MarsPhotosRepository) : ViewModel() {
+
+}
+```
+2. ViewModelProvider.Factory 객체 구현하기
+- 이유 
+  - Android 프레임워크는 생성 시 생성자의 ViewModel에서 값이 전달되는 것을 허용하지 않음.
+
+- 팩토리 패턴
+  - 객체를 만드는 데 사용되는 생성 패턴
+  - 애플리케이션 컨테이너를 사용하여 레포지토리 검색 후 ViewModel 객체가 생성되면 저장소를 ViewModel에 전달
+
+- 구현 상세
+  - getMarsPhotos() 함수 아래에 컴패니언 객체의 코드 입력
+  - 비용이 많이 드는 객체의 새 인스턴스를 만들 필요 없이 모두가 단일 객체 인스턴스를 사용할 수 있어 유용함.
