@@ -95,6 +95,8 @@ val listResult = marsPhotosRepository.getMarsPhotos()
   - getMarsPhotos()라는 함수가 있는 한 ViewModel과 Repository의 변경이 쉬워짐(서로 영향 적어짐)
 
 ## 🎀 Dependency injection
+- dependency
+  - A 클래스에서 B 클래스가 필요한 경우 B 클래스를 
 - 다른 클래스의 객체가 필요한 경우가 있다.
 - 그 다른 클래스를 dependency라고 한다.
 
