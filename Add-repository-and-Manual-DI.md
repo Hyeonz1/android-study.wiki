@@ -206,3 +206,25 @@ class NetworkMarsPhotosRepository (
     override suspend fun getMarsPhotos(): List<MarsPhoto> = marsApiService.getPhotos()
 }
 ```
+
+## 🎀 앱에 애플리케이션 컨테이너 연결
+```kotlin
+/* MarsPhotosApplication.kt */
+
+class MarsPhotosApplication : Application() {
+    lateinit var container: AppContainer
+    override fun onCreate() {
+        super.onCreate()
+        container = DefaultAppContainer()
+    }
+}
+```
+```kotlin
+/* Manifest.xml */
+
+<application
+   android:name=".MarsPhotosApplication"
+   android:allowBackup="true"
+...
+</application>
+```
