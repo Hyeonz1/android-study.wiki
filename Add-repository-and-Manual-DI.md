@@ -160,11 +160,9 @@ fun main() {
     - Helps with testing: 테스트 중에 테스트 객체를 전달할 수 있다.
         - 테스트 예시
             - 네트워크 호출 시에 가짜 네트워크 요청을 한다.
-            - ViewModel이 레포지토리를 만드는 대신, 레포지토리를 선택하고 넘기는 방법을 택하는 것이 좋다.
+            - ViewModel이 레포지토리 객체를 만드는 대신, 레포지토리를 선택하고 넘기는 방법을 택하는 것이 좋다.
 
 - Application Container
     - Application Container를 구현하는 것으로 ViewModel에 레포지토리를 넘길 수 있다.
     - Application Container는 ViewModel에 저장소를 제공하는 역할을 한다.
-    - 컨테이너는 앱에 필요한 dependency가 포함된 객체
-
-#### 애플리케이션 컨테이너 만들기
+    - 컨테이너는 앱에 필요한 dependency가 포함된 객체, 종속항목은 전체 애플리케이션에 걸쳐 사용된다.
