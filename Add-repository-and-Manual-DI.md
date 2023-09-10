@@ -96,8 +96,75 @@ val listResult = marsPhotosRepository.getMarsPhotos()
 
 ## 🎀 Dependency injection
 - dependency
-  - A 클래스에서 B 클래스가 필요한 경우 B 클래스를 
-- 다른 클래스의 객체가 필요한 경우가 있다.
-- 그 다른 클래스를 dependency라고 한다.
+  - A 클래스에서 B 클래스가 필요한 경우 A 클래스는 B 클래스에 종속되어있다고 한다.
 
-#### 
+- A 클래스가 B 클래스를 가져오는 방법
+1. 객체를 인스턴스화
+- 클래스와 객체 간의 긴밀한 결합 => 코드의 유연성이 떨어지고, 테스트가 어려워진다.
+```kotlin
+interface Engine {
+    fun start()
+}
+
+class GasEngine : Engine {
+    override fun start() {
+        println("GasEngine started")
+    }
+}
+
+class Car {
+    private val engine = GasEngine()
+    
+    fun start() {
+        engine.start()
+    }
+}
+
+fun main() {
+    val car = Car()
+    car.start()
+}
+```
+2. 필요한 객체를 인수로 전달
+- 클래스가 더 이상 하나의 특정 객체에 하드코딩되지 않는다.
+- 호출 코드를 수정할 필요 없이 객체의 구현을 변경할 수 있다. ex. GasEngine에서 ElectricEngine으로 바꾸고 싶은 경우
+
+```kotlin
+interface Engine {
+    fun start()
+}
+
+class GasEngine : Engine {
+    override fun start() {
+        println("GasEngine started!")
+    }
+}
+
+class Car(private val engine: Engine) {
+    fun start() {
+        engine.start()
+    }
+}
+
+fun main() {
+    val engine = GasEngine()
+    val car = Car(engine)
+    car.start()
+}
+```
+- Dependency Injection
+  - 위의 예제에서 **필요한 객체를 클래스의 인수로 전달**하는 경우 종속 항목 삽입`**Dependency Injection**`이라고 한다.
+  - 장점
+    - reusability: 코드가 특정 객체에 종속되지 않아 유연성이 높다.
+    - Make refactoring easier: 코드의 한 부분을 리펙토링해도 다른 부분에 영향을 미치지 않는다.
+    - Helps with testing: 테스트 중에 테스트 객체를 전달할 수 있다.
+        - 테스트 예시
+            - 네트워크 호출 시에 가짜 네트워크 요청을 한다.
+            - ViewModel이 레포지토리를 만드는 대신, 레포지토리를 선택하고 넘기는 방법을 택하는 것이 좋다.
+
+- Application Container
+    - Application Container를 구현하는 것으로 ViewModel에 레포지토리를 넘길 수 있다.
+    - Application Container는 ViewModel에 저장소를 제공하는 역할을 한다.
+    - 컨테이너는 앱에 필요한 dependency가 포함된 객체
+
+#### 애플리케이션 컨테이너 만들기
